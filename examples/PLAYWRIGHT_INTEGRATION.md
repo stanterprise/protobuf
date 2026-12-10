@@ -154,6 +154,7 @@ class ObserverReporter {
       retry_count: test.retries,
       retry_index: result.retry,
       timeout: test.timeout,
+      expected_status: test.expectedStatus,
       metadata: {
         file: test.location.file,
         project: projectName,
