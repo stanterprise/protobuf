@@ -47,7 +47,7 @@ testsystem/v1/
 
 ### Key Messages
 
-- **TestCaseRun**: Represents a single test execution with status, duration, retries, timeout, and attachments (19 fields)
+- **TestCaseRun**: Represents a single test execution with status, duration, retries, timeout, framework-reported expected status and outcome, and attachments (22 fields)
 - **StepRun**: Represents a test step with category (hook, fixture, test.step), duration, status, and error tracking (16 fields)
 - **TestSuiteRun**: Represents a test suite execution with type (ROOT/PROJECT/SUBSUITE), project information, and aggregated results (20 fields)
 - **Attachment**: Test artifacts (screenshots, videos, traces) with inline bytes or URI-based storage

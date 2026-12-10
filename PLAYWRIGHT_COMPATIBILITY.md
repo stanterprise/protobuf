@@ -35,6 +35,8 @@ The protobuf messages in this repository define an observer-based test event col
 | `retry_count` | int32                    | 17     | Total retry attempts allowed    | `test.retries`             |
 | `retry_index` | int32                    | 18     | Current retry attempt (0-based) | `result.retry`             |
 | `timeout`     | int32                    | 19     | Timeout in milliseconds         | `test.timeout`             |
+| `expected_status` | string               | 21     | Framework-reported expected status | `test.expectedStatus` |
+| `outcome`     | string                   | 22     | Final framework-reported outcome | `test.outcome()`          |
 
 **Usage Example:**
 
@@ -50,6 +52,8 @@ const testCaseRun = {
   retry_count: test.retries,
   retry_index: result.retry,
   timeout: test.timeout,
+  expected_status: test.expectedStatus,
+  outcome: test.outcome(),
   // ... other fields
 };
 ```

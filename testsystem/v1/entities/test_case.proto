@@ -31,8 +31,8 @@ message TestCaseRun {
     int32 retry_index = 18; // Current retry attempt index (0 for first attempt)
     int32 timeout = 19; // Timeout in milliseconds for this test
     string execution_id = 20; // Identifier for the specific execution instance of this test case (useful for parallel runs)
-    string expected_status = 21; // Framework-reported expected status for this attempt
-    string outcome = 22; // Framework-reported final outcome for the test (e.g., expected, unexpected, flaky, skipped)
+    optional string expected_status = 21; // Framework-reported expected status for this attempt
+    optional string outcome = 22; // Framework-reported final outcome for the test (e.g., expected, unexpected, flaky, skipped)
 }
 
 message StepRun {
