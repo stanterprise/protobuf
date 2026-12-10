@@ -154,6 +154,7 @@ class ObserverReporter {
       retry_count: test.retries,
       retry_index: result.retry,
       timeout: test.timeout,
+      expected_status: test.expectedStatus,
       metadata: {
         file: test.location.file,
         project: projectName,
@@ -177,6 +178,8 @@ class ObserverReporter {
       errors: result.errors.map((e) => e.message),
       retry_count: test.retries,
       retry_index: result.retry,
+      expected_status: test.expectedStatus,
+      outcome: test.outcome(),
     };
 
     await this.client.reportTestEnd({ test_case: testCaseRun });
@@ -216,6 +219,8 @@ export default defineConfig({
 | test.retries       | TestCaseRun.retry_count                | Max retry attempts               |
 | result.retry       | TestCaseRun.retry_index                | Current retry number             |
 | test.timeout       | TestCaseRun.timeout                    | Test timeout in ms               |
+| test.expectedStatus | TestCaseRun.expected_status          | Framework-expected status        |
+| test.outcome()     | TestCaseRun.outcome                    | expected, unexpected, flaky, or skipped |
 | step.category      | StepRun.category                       | hook, fixture, test.step         |
 | project.name       | TestSuiteRun.project                   | Browser/device config            |
 | suite hierarchy    | TestSuiteRun.type                      | ROOT, PROJECT, or SUBSUITE       |

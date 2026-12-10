@@ -28,13 +28,21 @@ The protobuf messages in this repository define an observer-based test event col
 
 **Fields for Playwright Integration:**
 
-| Field         | Type                     | Number | Description                     | Playwright Mapping         |
-| ------------- | ------------------------ | ------ | ------------------------------- | -------------------------- |
-| `status`      | TestStatus               | 6      | Result status                   | `mapStatus(result.status)` |
-| `duration`    | google.protobuf.Duration | 9      | Test execution duration         | `result.duration`          |
-| `retry_count` | int32                    | 17     | Total retry attempts allowed    | `test.retries`             |
-| `retry_index` | int32                    | 18     | Current retry attempt (0-based) | `result.retry`             |
-| `timeout`     | int32                    | 19     | Timeout in milliseconds         | `test.timeout`             |
+| Field             | Type                     | Number | Description                         | Playwright Mapping        |
+| ----------------- | ------------------------ | ------ | ----------------------------------- | ------------------------- |
+| `status`          | TestStatus               | 6      | Result status                       | `mapStatus(result.status)` |
+| `duration`        | google.protobuf.Duration | 9      | Test execution duration             | `result.duration`         |
+| `retry_count`     | int32                    | 17     | Total retry attempts allowed        | `test.retries`            |
+| `retry_index`     | int32                    | 18     | Current retry attempt (0-based)     | `result.retry`            |
+| `timeout`         | int32                    | 19     | Timeout in milliseconds             | `test.timeout`            |
+| `expected_status` | optional string         | 21     | Framework-reported expected status  | `test.expectedStatus`     |
+| `outcome`         | optional string         | 22     | Final framework-reported outcome    | `test.outcome()`          |
+
+The reporting fields are optional. `expected_status` can be included by either
+`onTestBegin` or `onTestEnd`; `outcome` is only available after the test attempt
+has completed and should be sent in `onTestEnd`. Playwright's
+`test.expectedStatus` is one of `passed`, `failed`, or `skipped`, while
+`test.outcome()` is one of `skipped`, `expected`, `unexpected`, or `flaky`.
 
 **Usage Example:**
 
@@ -50,6 +58,8 @@ const testCaseRun = {
   retry_count: test.retries,
   retry_index: result.retry,
   timeout: test.timeout,
+  expected_status: test.expectedStatus,
+  outcome: test.outcome(),
   // ... other fields
 };
 ```
