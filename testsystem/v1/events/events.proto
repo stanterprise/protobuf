@@ -87,6 +87,7 @@ message ReportRunStartEventRequest {
   string name = 4;
   map<string, string> metadata = 5;
   string execution_id = 6; // Identifier for the specific execution instance of this run (useful for parallel runs)
+  google.protobuf.Timestamp start_time = 7; // Reporter clock time when this run execution began
 }
 
 message TestRunEndEventRequest {
@@ -96,4 +97,5 @@ message TestRunEndEventRequest {
   google.protobuf.Duration duration = 4;
   map<string, string> metadata = 5;
   string execution_id = 6; // Identifier for the specific execution instance of this test run (useful for parallel runs)
+  google.protobuf.Timestamp end_time = 7; // Reporter clock time when this run execution ended
 }
