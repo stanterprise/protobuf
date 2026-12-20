@@ -45,6 +45,10 @@ testsystem/v1/
 2. **Test Begin** → Multiple steps → **Test End**
 3. **Step Begin** → Execution → **Step End**
 
+Run-level start and end events carry reporter timestamps. `TestRunEndEventRequest` also carries the
+reported duration; consumers should use the event's end timestamp (or derive it from start plus
+duration for older reporters) rather than the time the event is processed.
+
 ### Key Messages
 
 - **TestCaseRun**: Represents a single test execution with status, duration, retries, timeout, framework-reported expected status and outcome, and attachments (22 fields). The optional `expected_status` and `outcome` fields preserve begin/end lifecycle semantics.
